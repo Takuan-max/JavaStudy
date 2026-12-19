@@ -1,15 +1,10 @@
 package raisetech.StudentManagement;
 
-import org.apache.catalina.util.StringUtil;
-import org.apache.commons.lang3.StringUtils;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @SpringBootApplication
@@ -26,26 +21,14 @@ public class StudentManagementApplication {
   }
 
   @GetMapping("/student")
-  public String getstudent(@RequestParam String name) {
-		Student student = repository.searchByName(name);
-		return student.getName() + " " + student.getAge() + "歳";
+  public List<Student> getstudentList(){
+		return repository.search();
 
   }
-
-  @PostMapping("/student")
-  public void registerstudent(String name, int age) {
-    repository.registerStudent(name, age);
+  @GetMapping("/students_courses")
+  public List<StudentsCourses> getStudentsCourses(){
+    return repository.searchStudentsCourses();
   }
-
-	@PatchMapping("/student")
-	public void updatestudentName(String name,int age) {
-		repository.updatestudent(name, age);
-	}
-
-	@DeleteMapping("/student")
-	public void deletestudent(String name) {
-		repository.deleteStudent(name);
-	}
 }
 
 
