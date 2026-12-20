@@ -1,4 +1,4 @@
-package raisetech.StudentManagement;
+package raisetech.StudentManagement.data;
 
 import java.time.LocalDateTime;
 import lombok.Getter;
@@ -10,8 +10,8 @@ public class StudentsCourses {
 
   private int id;
   private String name;
-  private int student_id;
-  private LocalDateTime daytStart;
-  private LocalDateTime daytFinish;
+  private int studentID;
+  private LocalDateTime dayStart;
+  private LocalDateTime dayFinish;
 
 }
