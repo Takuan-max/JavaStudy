@@ -9,6 +9,7 @@ public class Student {
 
   private int id;
   private String fullName;
+  private String kanaName;
   private String nickname;
   private int age;
   private String email;
